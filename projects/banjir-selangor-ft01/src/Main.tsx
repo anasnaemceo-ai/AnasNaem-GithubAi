@@ -11,81 +11,9 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { loadFont } from "@remotion/fonts";
 import cues from "./cues.json";
-
-// ---- Theme (temporary — no brand assets supplied) ----
-export const C = { bg: "#191921", text: "#ffffff", accent: "#c9ff45" };
-const FONT = "InterVGC";
-for (const w of ["400", "800", "900"]) {
-  loadFont({ family: FONT, url: staticFile(`inter-latin-${w}-normal.woff2`), weight: w });
-}
-
-const FPS = cues.fps;
-const f = (t: number) => Math.round(t * FPS);
-const SIZES: Record<string, number> = { xl: 150, l: 100, m: 66, s: 48 };
-
-type Line = { t: number; text: string; size: string; hit?: boolean };
-
-// "*word*" -> accent colour
-const Rich: React.FC<{ text: string }> = ({ text }) => (
-  <>
-    {text.split("*").map((part, i) =>
-      i % 2 === 1 ? (
-        <span key={i} style={{ color: C.accent }}>{part}</span>
-      ) : (
-        <span key={i}>{part}</span>
-      )
-    )}
-  </>
-);
-
-// Masked line reveal: slides up from behind a mask, optional scale "hit".
-const RevealLine: React.FC<{ line: Line; align?: "left" | "center"; weight?: number }> = ({
-  line,
-  align = "left",
-  weight = 900,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const start = f(line.t);
-  if (frame < start) return null;
-  const p = spring({ frame: frame - start, fps, config: { damping: 18, stiffness: 180, mass: 0.7 } });
-  const y = interpolate(p, [0, 1], [110, 0]);
-  const hit = line.hit
-    ? interpolate(frame - start, [0, 4, 12], [1.0, 1.07, 1.0], { extrapolateRight: "clamp" })
-    : 1;
-  const size = SIZES[line.size] ?? 66;
-  return (
-    <div style={{ clipPath: "inset(-40% -30% 0 -30%)", paddingBottom: size * 0.08 }}>
-      <div
-        style={{
-          transform: `translateY(${y}%) scale(${hit})`,
-          transformOrigin: align === "left" ? "left center" : "center",
-          fontFamily: FONT,
-          fontWeight: weight,
-          fontSize: size,
-          lineHeight: 1.02,
-          letterSpacing: size > 90 ? -3 : -1,
-          color: C.text,
-          textAlign: align,
-          textShadow: "0 4px 24px rgba(0,0,0,0.45)",
-        }}
-      >
-        <Rich text={line.text} />
-      </div>
-    </div>
-  );
-};
-
-const exitStyle = (frame: number, t1: number): React.CSSProperties => {
-  const e = interpolate(frame, [f(t1) - 6, f(t1)], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.in(Easing.cubic),
-  });
-  return { opacity: 1 - e, transform: `translateY(${-40 * e}px)` };
-};
+import { C, FONT, FPS, f, Line, RevealLine, exitStyle } from "./common";
+import { Infographic } from "./Infographics";
 
 // ---- Footage with punch-ins ----
 const Footage: React.FC = () => {
@@ -111,7 +39,7 @@ const Footage: React.FC = () => {
 // Bottom readability gradient, shown while any text block is active.
 const BottomShade: React.FC = () => {
   const frame = useCurrentFrame();
-  const blocks = [...cues.kws, ...cues.chapters].map((b) => [f(b.t0), f(b.t1)]);
+  const blocks = [...cues.kws, ...cues.chapters, ...cues.infographics].map((b) => [f(b.t0), f(b.t1)]);
   let o = 0;
   for (const [a, b] of blocks) {
     o = Math.max(
@@ -195,7 +123,7 @@ const Chapter: React.FC<{ ch: (typeof cues.chapters)[number] }> = ({ ch }) => {
       <div style={{ height: 8, width: 160 * bar, background: C.accent, margin: "18px 0 22px" }} />
       <RevealLine line={{ t: ch.t0 + 0.15, text: ch.label, size: "m" }} />
       <div style={{ display: "flex", gap: 14, marginTop: 22, flexWrap: "wrap" }}>
-        {ch.subs.map((s, i) => {
+        {(ch.subs as { t: number; text: string }[]).map((s, i) => {
           const o = interpolate(frame, [f(s.t), f(s.t) + 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           return (
             <div
@@ -305,6 +233,9 @@ export const Main: React.FC = () => {
       ))}
       {cues.kws.map((k, i) => (
         <KwBlock key={`k${i}`} kw={k} />
+      ))}
+      {cues.infographics.map((g, i) => (
+        <Infographic key={`g${i}`} g={g} />
       ))}
       {cues.inserts.map((ins, i) => (
         <Insert key={`i${i}`} ins={ins} />

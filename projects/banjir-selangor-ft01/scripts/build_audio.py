@@ -222,6 +222,45 @@ for ins in cues["inserts"]:
         place(sfx, whoosh(0.35, True), ins["t0"] - 0.3, db(-20))
     place(sfx, whoosh(0.3, False), ins["t1"] - 0.15, db(-24))
 place(sfx, thump(), 0.0, db(-15))
+# infographic events (same times as the visuals)
+for g in cues.get("infographics", []):
+    for cap in g.get("captions", []):
+        place(sfx, click(), cap["t"], db(-21))
+        if cap.get("hit"):
+            place(sfx, thump(), cap["t"], db(-18))
+    ty = g["type"]
+    if ty == "jurisdiction":
+        for col in g["cols"]:
+            place(sfx, click(), col["t"], db(-19)); place(sfx, thump(), col["t"], db(-22))
+            for it in col["items"]:
+                place(sfx, click(), it["t"], db(-22))
+    elif ty == "timeline":
+        place(sfx, whoosh(0.3), g["t0"] - 0.1, db(-26))
+        place(sfx, whoosh(0.6), g["span"]["t"], db(-27))
+        for n in g["nodes"]:
+            place(sfx, click(), n["t"], db(-20))
+            if n.get("fail"):
+                place(sfx, thump(), n["t"], db(-17))
+    elif ty == "counter":
+        k = 0.0
+        while k < g["dur"]:
+            place(sfx, click(), g["tc"] + k, db(-27 - 6 * k / g["dur"]))
+            k += 0.07 + 0.12 * (k / g["dur"]) ** 2
+        place(sfx, thump(), g["tc"] + g["dur"], db(-18))
+        for st_ in g["flow"]:
+            place(sfx, click(), st_["t"], db(-20))
+            if st_.get("fail"):
+                place(sfx, thump(), st_["t"], db(-15))
+    elif ty == "checklist":
+        for it in g["items"]:
+            place(sfx, click(), it["t"], db(-19))
+    elif ty == "balance":
+        place(sfx, thump(), g["tl"] + 0.25, db(-19))
+    elif ty == "flow3":
+        for i, st_ in enumerate(g["steps"]):
+            place(sfx, click(), st_["t"], db(-19))
+            place(sfx, thump(), st_["t"], db(-20 + 2 * i))
+
 ec = cues["endCard"]
 place(sfx, riser(1.4), ec["t0"] - 1.4, db(-30))
 place(sfx, thump(), ec["t0"], db(-13))
