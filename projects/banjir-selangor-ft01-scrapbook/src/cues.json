@@ -1,97 +1,593 @@
 {
-  "fps": 30,
-  "footageDur": 206.8,
-  "totalDur": 214.8,
-  "notes": [
-    { "t0": 0.0, "t1": 5.2, "lines": [
-      { "t": 1.45, "text": "AMK Selangor desak", "size": "m" },
-      { "t": 3.55, "text": "Zahid *letak jawatan?*", "size": "l" } ],
-      "marker": { "t": 0.3, "text": "kecoh sekarang!" } },
-    { "t0": 8.5, "t1": 12.4, "lines": [
-      { "t": 8.6, "text": "Sebelum suruh letak jawatan,", "size": "s" },
-      { "t": 11.3, "text": "faham dulu *4 perkara*", "size": "l" } ] },
-    { "t0": 92.8, "t1": 97.7, "lines": [
-      { "t": 92.9, "text": "Kolam takungan?", "size": "m" },
-      { "t": 94.45, "text": "Sistem saliran?", "size": "m" },
-      { "t": 96.95, "text": "*Dah cek ke belum?*", "size": "l" } ] },
-    { "t0": 116.4, "t1": 120.9, "lines": [
-      { "t": 116.5, "text": "Pembangun sistem", "size": "m" },
-      { "t": 118.45, "text": "perlu *bertanggungjawab*", "size": "l" } ] },
-    { "t0": 121.0, "t1": 127.8, "lines": [
-      { "t": 121.0, "text": "Kenapa amaran *tak berbunyi?*", "size": "m" },
-      { "t": 122.5, "text": "Kenapa agensi *belum diselaras?*", "size": "m" },
-      { "t": 126.6, "text": "Projek *ratus-ratus juta*", "size": "m" } ] },
-    { "t0": 137.4, "t1": 139.7, "lines": [], "marker": { "t": 137.4, "text": "Come on lah.", "big": true } },
-    { "t0": 143.9, "t1": 148.2, "lines": [
-      { "t": 143.95, "text": "Nyatakan *secara khusus*", "size": "m" },
-      { "t": 146.9, "text": "apa yang *gagal?*", "size": "l" } ] },
-    { "t0": 161.3, "t1": 171.6, "lines": [
-      { "t": 163.55, "text": "Kena *adil*", "size": "xl" },
-      { "t": 165.4, "text": "Negeri: saliran & mitigasi?", "size": "m" } ] },
-    { "t0": 172.4, "t1": 177.2, "lines": [
-      { "t": 172.45, "text": "Persekutuan:", "size": "m" },
-      { "t": 174.5, "text": "status *tebatan banjir?*", "size": "l" } ] },
-    { "t0": 190.7, "t1": 196.3, "lines": [
-      { "t": 190.75, "text": "Ikut bidang kuasa masing-masing", "size": "s" },
-      { "t": 194.15, "text": "Jangan asyik *tuding jari*", "size": "l" } ] },
-    { "t0": 200.4, "t1": 206.8, "lines": [
-      { "t": 200.8, "text": "Serahkan *mandat*", "size": "xl" },
-      { "t": 201.9, "text": "semula kepada rakyat", "size": "m" } ] }
-  ],
-  "chapters": [
-    { "t0": 12.5, "t1": 16.3, "num": "01", "label": "Fungsi & bidang kuasa" },
-    { "t0": 47.3, "t1": 51.8, "num": "02", "label": "Perancangan jangka panjang" },
-    { "t0": 97.8, "t1": 102.9, "num": "03", "label": "Sistem amaran awal" }
-  ],
-  "inserts": [
-    { "t0": 20.0, "t1": 25.4, "src": "media/IMG_5423.jpg", "imgW": 1320, "crop": [0, 1300], "label": "Bernama · 3/12/2026" },
-    { "t0": 62.8, "t1": 70.95, "src": "media/IMG_5424.jpg", "imgW": 1320, "crop": [0, 1240], "label": "Diterbitkan 7 Feb 2011" },
-    { "t0": 140.0, "t1": 143.85, "src": "media/IMG_5422.jpg", "imgW": 1320, "crop": [0, 1260], "label": "Utusan Malaysia · 3 Dis 2026" }
-  ],
-  "infographics": [
-    { "type": "jurisdiction", "t0": 16.35, "t1": 46.7,
-      "head": [ { "t": 16.4, "text": "Siapa urus *apa?*", "size": "m" } ],
-      "cols": [
-        { "t": 16.5, "title": "NADMA", "hl": [[20.0, 34.9], [43.74, 46.7]], "items": [ { "t": 24.98, "text": "Selaras bencana" }, { "t": 31.1, "text": "Pengerusi JK: Zahid" } ] },
-        { "t": 17.44, "title": "PBT", "hl": [[34.96, 39.75], [43.74, 46.7]], "items": [ { "t": 35.1, "text": "Kelulusan pembangunan" }, { "t": 36.9, "text": "Selenggara longkang" } ] },
-        { "t": 18.4, "title": "KERAJAAN NEGERI", "hl": [[39.8, 43.7], [43.74, 46.7]], "items": [ { "t": 39.8, "text": "Urusan tanah" } ] } ],
-      "marker": { "t": 43.74, "text": "faham beza fungsi dulu" } },
-    { "type": "timeline", "t0": 51.9, "t1": 91.45,
-      "nodes": [
-        { "t": 57.9, "x": 0.02, "label": "Zaman BN", "cap": "Canal City\n18 km" },
-        { "t": 52.0, "x": 0.40, "label": "2008", "cap": "Mula\ntadbir" },
-        { "t": 70.95, "x": 0.67, "label": "2011", "cap": "Projek\ndibatal", "fail": true },
-        { "t": 84.36, "x": 0.98, "label": "Kini", "cap": "Hasil?", "pulse": true } ],
-      "span": { "t": 53.55, "from": 0.40, "to": 0.98, "label": "18 tahun" },
-      "head": [
-        { "t": 52.0, "text": "Tadbir sejak 2008", "size": "m" },
-        { "t": 53.55, "text": "*18 tahun*", "size": "l" },
-        { "t": 57.9, "text": "Projek *Canal City*", "size": "l" },
-        { "t": 70.95, "text": "2011: *dibatalkan*", "size": "l" },
-        { "t": 74.5, "text": "Plan alternatif *lebih baik?*", "size": "m" },
-        { "t": 84.36, "text": "*Apa hasilnya?*", "size": "l" },
-        { "t": 88.6, "text": "Apa *alternatifnya?*", "size": "l" } ] },
-    { "type": "counter", "t0": 103.1, "t1": 114.6, "label": "Kontrak", "value": 235, "unit": "juta", "tc": 103.55, "dur": 1.25,
-      "flow": [ { "t": 107.95, "text": "Diuji\n29 Nov" }, { "t": 111.95, "text": "Banjir\nberlaku" }, { "t": 113.35, "text": "Gagal\nberfungsi", "fail": true } ] },
-    { "type": "checklist", "t0": 149.4, "t1": 160.35, "header": "NADMA dilaporkan telah:",
-      "items": [ { "t": 150.45, "text": "Selaras operasi persekutuan & negeri" }, { "t": 153.65, "text": "Salur keperluan asas di PPS" }, { "t": 158.9, "text": "Pemantauan cuaca bersama JPS" } ] },
-    { "type": "balance", "t0": 179.3, "t1": 183.2, "tl": 179.7, "left": "NEGERI", "right": "PERSEKUTUAN",
-      "head": [ { "t": 179.35, "text": "Ukuran *yang sama*", "size": "l" } ],
-      "marker": { "t": 181.3, "text": "untuk semua pihak" } },
-    { "type": "flow3", "t0": 183.25, "t1": 188.3, "header": "Rakyat nak tahu 3 benda:",
-      "steps": [ { "t": 184.1, "text": "PLAN", "sub": "Apa yang dah plan?" }, { "t": 185.14, "text": "BUAT", "sub": "Apa yang dah buat?" }, { "t": 186.46, "text": "HASIL", "sub": "Apakah hasilnya?" } ] }
-  ],
-  "punches": [
-    { "t": 0, "s": 1.05 }, { "t": 5.28, "s": 1.0 }, { "t": 30.64, "s": 1.04 }, { "t": 34.96, "s": 1.0 },
-    { "t": 92.8, "s": 1.04 }, { "t": 97.8, "s": 1.0 }, { "t": 113.35, "s": 1.07 }, { "t": 114.7, "s": 1.0 },
-    { "t": 127.88, "s": 1.07 }, { "t": 132.5, "s": 1.02 }, { "t": 140.0, "s": 1.0 }, { "t": 163.55, "s": 1.05 },
-    { "t": 171.72, "s": 1.0 }, { "t": 194.15, "s": 1.05 }, { "t": 196.42, "s": 1.0 }, { "t": 200.45, "s": 1.07 }
-  ],
-  "endCard": {
-    "t0": 206.8, "t1": 214.8,
-    "lines": [
-      { "t": 207.2, "text": "Rakyat memberikan *mandat* untuk permasalahan mereka diselesaikan,", "size": "m" },
-      { "t": 209.6, "text": "bukan untuk menyaksikan pihak yang diberikan amanah saling *menuding jari* setiap kali berlakunya bencana.", "size": "s" }
-    ]
+ "fps": 30,
+ "footageDur": 206.8,
+ "totalDur": 214.8,
+ "notes": [
+  {
+   "t0": 0.0,
+   "t1": 5.2,
+   "lines": [
+    {
+     "t": 1.45,
+     "text": "AMK Selangor desak",
+     "size": "m"
+    },
+    {
+     "t": 3.55,
+     "text": "Zahid *letak jawatan?*",
+     "size": "l"
+    }
+   ],
+   "marker": {
+    "t": 0.3,
+    "text": "kecoh sekarang!"
+   }
+  },
+  {
+   "t0": 8.5,
+   "t1": 12.4,
+   "lines": [
+    {
+     "t": 8.6,
+     "text": "Sebelum suruh letak jawatan,",
+     "size": "s"
+    },
+    {
+     "t": 11.3,
+     "text": "faham dulu *4 perkara*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "t0": 92.8,
+   "t1": 97.7,
+   "lines": [
+    {
+     "t": 92.9,
+     "text": "Kolam takungan?",
+     "size": "m"
+    },
+    {
+     "t": 94.45,
+     "text": "Sistem saliran?",
+     "size": "m"
+    },
+    {
+     "t": 96.95,
+     "text": "*Dah cek ke belum?*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "t0": 116.4,
+   "t1": 120.9,
+   "lines": [
+    {
+     "t": 116.5,
+     "text": "Pembangun sistem",
+     "size": "m"
+    },
+    {
+     "t": 118.45,
+     "text": "perlu *bertanggungjawab*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "t0": 121.0,
+   "t1": 127.8,
+   "lines": [
+    {
+     "t": 121.0,
+     "text": "Kenapa amaran *tak berbunyi?*",
+     "size": "m"
+    },
+    {
+     "t": 122.5,
+     "text": "Kenapa agensi *belum diselaras?*",
+     "size": "m"
+    },
+    {
+     "t": 126.6,
+     "text": "Projek *ratus-ratus juta*",
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "t0": 137.4,
+   "t1": 139.7,
+   "lines": [],
+   "marker": {
+    "t": 137.4,
+    "text": "Come on lah.",
+    "big": true
+   }
+  },
+  {
+   "t0": 143.9,
+   "t1": 148.2,
+   "lines": [
+    {
+     "t": 143.95,
+     "text": "Nyatakan *secara khusus*",
+     "size": "m"
+    },
+    {
+     "t": 146.9,
+     "text": "apa yang *gagal?*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "t0": 161.3,
+   "t1": 171.6,
+   "lines": [
+    {
+     "t": 163.55,
+     "text": "Kena *adil*",
+     "size": "xl"
+    },
+    {
+     "t": 165.4,
+     "text": "Negeri: saliran & mitigasi?",
+     "size": "m"
+    }
+   ]
+  },
+  {
+   "t0": 172.4,
+   "t1": 177.2,
+   "lines": [
+    {
+     "t": 172.45,
+     "text": "Persekutuan:",
+     "size": "m"
+    },
+    {
+     "t": 174.5,
+     "text": "status *tebatan banjir?*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "t0": 190.7,
+   "t1": 196.3,
+   "lines": [
+    {
+     "t": 190.75,
+     "text": "Ikut bidang kuasa masing-masing",
+     "size": "s"
+    },
+    {
+     "t": 194.15,
+     "text": "Jangan asyik *tuding jari*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "t0": 200.4,
+   "t1": 206.8,
+   "lines": [
+    {
+     "t": 200.8,
+     "text": "Serahkan *mandat*",
+     "size": "xl"
+    },
+    {
+     "t": 201.9,
+     "text": "semula kepada rakyat",
+     "size": "m"
+    }
+   ]
   }
+ ],
+ "chapters": [
+  {
+   "t0": 12.5,
+   "t1": 16.3,
+   "num": "01",
+   "label": "Fungsi & bidang kuasa"
+  },
+  {
+   "t0": 47.3,
+   "t1": 51.8,
+   "num": "02",
+   "label": "Perancangan jangka panjang"
+  },
+  {
+   "t0": 97.8,
+   "t1": 102.9,
+   "num": "03",
+   "label": "Sistem amaran awal"
+  }
+ ],
+ "inserts": [
+  {
+   "t0": 0.4,
+   "t1": 5.2,
+   "src": "media/IMG_5422.jpg",
+   "imgW": 1320,
+   "crop": [
+    0,
+    1260
+   ],
+   "label": "Utusan Malaysia · 3 Dis 2026",
+   "overlay": true,
+   "w": 460,
+   "top": 820
+  },
+  {
+   "t0": 20.0,
+   "t1": 25.4,
+   "src": "media/IMG_5423.jpg",
+   "imgW": 1320,
+   "crop": [
+    0,
+    1300
+   ],
+   "label": "Bernama · 3/12/2026"
+  },
+  {
+   "t0": 62.8,
+   "t1": 70.95,
+   "src": "media/IMG_5424.jpg",
+   "imgW": 1320,
+   "crop": [
+    0,
+    1240
+   ],
+   "label": "Diterbitkan 7 Feb 2011"
+  },
+  {
+   "t0": 140.0,
+   "t1": 143.85,
+   "src": "media/IMG_5422.jpg",
+   "imgW": 1320,
+   "crop": [
+    0,
+    1260
+   ],
+   "label": "Utusan Malaysia · 3 Dis 2026"
+  }
+ ],
+ "infographics": [
+  {
+   "type": "jurisdiction",
+   "t0": 16.35,
+   "t1": 46.7,
+   "head": [
+    {
+     "t": 16.4,
+     "text": "Siapa urus *apa?*",
+     "size": "m"
+    }
+   ],
+   "cols": [
+    {
+     "t": 16.5,
+     "title": "NADMA",
+     "hl": [
+      [
+       20.0,
+       34.9
+      ],
+      [
+       43.74,
+       46.7
+      ]
+     ],
+     "items": [
+      {
+       "t": 24.98,
+       "text": "Selaras bencana"
+      },
+      {
+       "t": 31.1,
+       "text": "Pengerusi JK: Zahid"
+      }
+     ]
+    },
+    {
+     "t": 17.44,
+     "title": "PBT",
+     "hl": [
+      [
+       34.96,
+       39.75
+      ],
+      [
+       43.74,
+       46.7
+      ]
+     ],
+     "items": [
+      {
+       "t": 35.1,
+       "text": "Kelulusan pembangunan"
+      },
+      {
+       "t": 36.9,
+       "text": "Selenggara longkang"
+      }
+     ]
+    },
+    {
+     "t": 18.4,
+     "title": "KERAJAAN NEGERI",
+     "hl": [
+      [
+       39.8,
+       43.7
+      ],
+      [
+       43.74,
+       46.7
+      ]
+     ],
+     "items": [
+      {
+       "t": 39.8,
+       "text": "Urusan tanah"
+      }
+     ]
+    }
+   ],
+   "marker": {
+    "t": 43.74,
+    "text": "faham beza fungsi dulu"
+   }
+  },
+  {
+   "type": "timeline",
+   "t0": 51.9,
+   "t1": 91.45,
+   "nodes": [
+    {
+     "t": 57.9,
+     "x": 0.02,
+     "label": "Zaman BN",
+     "cap": "Canal City\n18 km"
+    },
+    {
+     "t": 52.0,
+     "x": 0.4,
+     "label": "2008",
+     "cap": "Mula\ntadbir"
+    },
+    {
+     "t": 70.95,
+     "x": 0.67,
+     "label": "2011",
+     "cap": "Projek\ndibatal",
+     "fail": true
+    },
+    {
+     "t": 84.36,
+     "x": 0.98,
+     "label": "Kini",
+     "cap": "Hasil?",
+     "pulse": true
+    }
+   ],
+   "span": {
+    "t": 53.55,
+    "from": 0.4,
+    "to": 0.98,
+    "label": "18 tahun"
+   },
+   "head": [
+    {
+     "t": 52.0,
+     "text": "Tadbir sejak 2008",
+     "size": "m"
+    },
+    {
+     "t": 53.55,
+     "text": "*18 tahun*",
+     "size": "l"
+    },
+    {
+     "t": 57.9,
+     "text": "Projek *Canal City*",
+     "size": "l"
+    },
+    {
+     "t": 70.95,
+     "text": "2011: *dibatalkan*",
+     "size": "l"
+    },
+    {
+     "t": 74.5,
+     "text": "Plan alternatif *lebih baik?*",
+     "size": "m"
+    },
+    {
+     "t": 84.36,
+     "text": "*Apa hasilnya?*",
+     "size": "l"
+    },
+    {
+     "t": 88.6,
+     "text": "Apa *alternatifnya?*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "type": "counter",
+   "t0": 103.1,
+   "t1": 114.6,
+   "label": "Kontrak",
+   "value": 235,
+   "unit": "juta",
+   "tc": 103.55,
+   "dur": 1.25,
+   "flow": [
+    {
+     "t": 107.95,
+     "text": "Diuji\n29 Nov"
+    },
+    {
+     "t": 111.95,
+     "text": "Banjir\nberlaku"
+    },
+    {
+     "t": 113.35,
+     "text": "Gagal\nberfungsi",
+     "fail": true
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "t0": 149.4,
+   "t1": 160.35,
+   "header": "NADMA dilaporkan telah:",
+   "items": [
+    {
+     "t": 150.45,
+     "text": "Selaras operasi persekutuan & negeri"
+    },
+    {
+     "t": 153.65,
+     "text": "Salur keperluan asas di PPS"
+    },
+    {
+     "t": 158.9,
+     "text": "Pemantauan cuaca bersama JPS"
+    }
+   ]
+  },
+  {
+   "type": "balance",
+   "t0": 179.3,
+   "t1": 183.2,
+   "tl": 179.7,
+   "left": "NEGERI",
+   "right": "PERSEKUTUAN",
+   "head": [
+    {
+     "t": 179.35,
+     "text": "Ukuran *yang sama*",
+     "size": "l"
+    }
+   ],
+   "marker": {
+    "t": 181.3,
+    "text": "untuk semua pihak"
+   }
+  },
+  {
+   "type": "flow3",
+   "t0": 183.25,
+   "t1": 188.3,
+   "header": "Rakyat nak tahu 3 benda:",
+   "steps": [
+    {
+     "t": 184.1,
+     "text": "PLAN",
+     "sub": "Apa yang dah plan?"
+    },
+    {
+     "t": 185.14,
+     "text": "BUAT",
+     "sub": "Apa yang dah buat?"
+    },
+    {
+     "t": 186.46,
+     "text": "HASIL",
+     "sub": "Apakah hasilnya?"
+    }
+   ]
+  }
+ ],
+ "punches": [
+  {
+   "t": 0,
+   "s": 1.05
+  },
+  {
+   "t": 5.28,
+   "s": 1.0
+  },
+  {
+   "t": 30.64,
+   "s": 1.04
+  },
+  {
+   "t": 34.96,
+   "s": 1.0
+  },
+  {
+   "t": 92.8,
+   "s": 1.04
+  },
+  {
+   "t": 97.8,
+   "s": 1.0
+  },
+  {
+   "t": 113.35,
+   "s": 1.07
+  },
+  {
+   "t": 114.7,
+   "s": 1.0
+  },
+  {
+   "t": 127.88,
+   "s": 1.07
+  },
+  {
+   "t": 132.5,
+   "s": 1.02
+  },
+  {
+   "t": 140.0,
+   "s": 1.0
+  },
+  {
+   "t": 163.55,
+   "s": 1.05
+  },
+  {
+   "t": 171.72,
+   "s": 1.0
+  },
+  {
+   "t": 194.15,
+   "s": 1.05
+  },
+  {
+   "t": 196.42,
+   "s": 1.0
+  },
+  {
+   "t": 200.45,
+   "s": 1.07
+  }
+ ],
+ "endCard": {
+  "t0": 206.8,
+  "t1": 214.8,
+  "lines": [
+   {
+    "t": 207.2,
+    "text": "Rakyat memberikan *mandat* untuk permasalahan mereka diselesaikan,",
+    "size": "m"
+   },
+   {
+    "t": 209.6,
+    "text": "bukan untuk menyaksikan pihak yang diberikan amanah saling *menuding jari* setiap kali berlakunya bencana.",
+    "size": "s"
+   }
+  ]
+ }
 }

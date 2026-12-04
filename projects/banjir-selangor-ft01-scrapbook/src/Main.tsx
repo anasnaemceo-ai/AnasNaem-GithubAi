@@ -6,7 +6,7 @@ import { Board } from "./Board";
 
 // ---------- Board windows (photo shrinks to make room for evidence) ----------
 const WINDOWS: [number, number][] = (() => {
-  const w = [...cues.infographics, ...cues.inserts].map((x) => [x.t0, x.t1] as [number, number]).sort((a, b) => a[0] - b[0]);
+  const w = [...cues.infographics, ...cues.inserts.filter((x) => !(x as { overlay?: boolean }).overlay)].map((x) => [x.t0, x.t1] as [number, number]).sort((a, b) => a[0] - b[0]);
   const out: [number, number][] = [];
   for (const [a, b] of w) {
     const last = out[out.length - 1];
@@ -54,7 +54,7 @@ const Photo: React.FC = () => {
   const s = interpolate(frame, [f(ps[i].t), f(ps[i].t) + 5], [prev, ps[i].s], { ...clamp, easing: Easing.out(Easing.cubic) });
   const video = (
     <OffthreadVideo
-      src={staticFile("media/main_graded.mp4")}
+      src={staticFile("media/main_original.mp4")}
       muted
       style={{
         position: "absolute",
@@ -156,27 +156,32 @@ const Clipping: React.FC<{ ins: (typeof cues.inserts)[number]; idx: number }> = 
   const frame = useCurrentFrame();
   const p = usePaperIn(ins.t0);
   if (frame < f(ins.t0) || frame > f(ins.t1)) return null;
-  const sc = CLIP_W / ins.imgW;
+  const o = ins as { w?: number; top?: number };
+  const CW = o.w ?? CLIP_W;
+  const sc = CW / ins.imgW;
   const h = (ins.crop[1] - ins.crop[0]) * sc;
   return (
     <div
       style={{
         position: "absolute",
         right: 40,
-        top: 250,
-        width: CLIP_W,
+        top: o.top ?? 250,
+        width: CW,
         transform: `translateX(${(1 - p) * 520}px) rotate(${3.5 + (1 - p) * 10}deg)`,
         ...exitLift(frame, ins.t1),
       }}
     >
       <div style={{ filter: "drop-shadow(0 14px 16px rgba(40,30,10,0.35))" }}>
-        <div style={{ width: CLIP_W, height: h, overflow: "hidden", clipPath: tornClip(idx * 17 + 9, 9, 30, "all"), background: "#fff" }}>
-          <Img src={staticFile(ins.src)} style={{ width: CLIP_W, display: "block", marginTop: -ins.crop[0] * sc }} />
+        <div style={{ width: CW, height: h, overflow: "hidden", clipPath: tornClip(idx * 17 + 9, 9, 30, "all"), background: "#fff" }}>
+          <Img src={staticFile(ins.src)} style={{ width: CW, display: "block", marginTop: -ins.crop[0] * sc }} />
         </div>
       </div>
-      <Tape style={{ left: CLIP_W / 2 - 70, top: -18 }} w={140} rot={-3} />
-      <div style={{ marginTop: 18, marginLeft: 10 }}>
-        <MarkerNote t={ins.t0 + 0.5} text={`↑ ${ins.label}`} size={34} rot={-1.5} color={C.ink} />
+      <Tape style={{ left: -58, top: -26 }} w={100} rot={-40} />
+      <Tape style={{ right: -58, top: -26 }} w={100} rot={38} />
+      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 12 }}>
+        <div style={{ background: C.sheet, clipPath: tornClip(idx * 23 + 4, 4, 12, "all"), padding: "6px 16px 4px", transform: "rotate(-1.5deg)", whiteSpace: "nowrap" }}>
+          <MarkerNote t={ins.t0 + 0.5} text={`↑ ${ins.label}`} size={30} rot={0} color={C.ink} style={{ whiteSpace: "nowrap" }} />
+        </div>
       </div>
     </div>
   );
