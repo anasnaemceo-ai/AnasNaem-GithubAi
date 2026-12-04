@@ -4,22 +4,37 @@
  "totalDur": 214.8,
  "inserts": [
   {
-   "t0": 0.0,
-   "t1": 5.2,
-   "src": "media/IMG_5422.jpg",
-   "tag": "KECOH SEKARANG"
-  },
-  {
    "t0": 20.0,
    "t1": 25.4,
    "src": "media/IMG_5423.jpg",
-   "tag": "APA ITU NADMA?"
+   "tag": "APA ITU NADMA?",
+   "imgW": 1320,
+   "crop": [
+    0,
+    1300
+   ]
   },
   {
    "t0": 62.8,
    "t1": 70.95,
    "src": "media/IMG_5424.jpg",
-   "tag": "2011"
+   "tag": "2011",
+   "imgW": 1320,
+   "crop": [
+    0,
+    1240
+   ]
+  },
+  {
+   "t0": 140.0,
+   "t1": 143.85,
+   "src": "media/IMG_5422.jpg",
+   "tag": "AMK SELANGOR",
+   "imgW": 1320,
+   "crop": [
+    0,
+    1260
+   ]
   }
  ],
  "chapters": [
@@ -46,6 +61,23 @@
   }
  ],
  "kws": [
+  {
+   "t0": 0.0,
+   "t1": 5.2,
+   "lines": [
+    {
+     "t": 1.45,
+     "text": "AMK SELANGOR DESAK",
+     "size": "m"
+    },
+    {
+     "t": 3.55,
+     "text": "ZAHID *LETAK JAWATAN?*",
+     "size": "l",
+     "hit": true
+    }
+   ]
+  },
   {
    "t0": 8.5,
    "t1": 12.4,
@@ -223,15 +255,15 @@
  "punches": [
   {
    "t": 0,
-   "s": 1.0
+   "s": 1.12
   },
   {
    "t": 5.28,
-   "s": 1.1
+   "s": 1.0
   },
   {
    "t": 8.5,
-   "s": 1.0
+   "s": 1.06
   },
   {
    "t": 25.4,

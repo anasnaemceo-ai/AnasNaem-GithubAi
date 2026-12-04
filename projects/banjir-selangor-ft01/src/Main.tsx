@@ -31,7 +31,7 @@ const Footage: React.FC = () => {
   });
   return (
     <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: "50% 30%" }}>
-      <OffthreadVideo src={staticFile("media/main_proxy.mp4")} muted style={{ width: "100%", height: "100%" }} />
+      <OffthreadVideo src={staticFile("media/main_graded.mp4")} muted style={{ width: "100%", height: "100%" }} />
     </AbsoluteFill>
   );
 };
@@ -148,48 +148,85 @@ const Chapter: React.FC<{ ch: (typeof cues.chapters)[number] }> = ({ ch }) => {
   );
 };
 
-// ---- Screenshot inserts (full takeover; speaker audio continues) ----
+// ---- Screenshot inserts: small card over the footage (speaker stays visible) ----
+const insertPresence = (frame: number) => {
+  let v = 0;
+  for (const ins of cues.inserts) {
+    v = Math.max(
+      v,
+      interpolate(frame, [f(ins.t0) - 2, f(ins.t0) + 6, f(ins.t1) - 6, f(ins.t1) + 2], [0, 1, 1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    );
+  }
+  return v;
+};
+
+const CARD_W = 580;
 const Insert: React.FC<{ ins: (typeof cues.inserts)[number] }> = ({ ins }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = f(ins.t0);
   const b = f(ins.t1);
-  if (frame < a || frame > b) return null;
-  const inP = ins.t0 === 0 ? 1 : spring({ frame: frame - a, fps, config: { damping: 20, stiffness: 170 } });
-  const outP = interpolate(frame, [b - 6, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
-  const push = interpolate(frame, [a, b], [1.0, 1.05]);
-  const tagP = interpolate(frame, [a + 4, a + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (frame < a - 2 || frame > b + 2) return null;
+  const inP = spring({ frame: frame - a, fps, config: { damping: 15, stiffness: 150, mass: 0.8 } });
+  const outP = interpolate(frame, [b - 7, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
+  const push = interpolate(frame, [a, b], [1.0, 1.04]);
+  const sc = CARD_W / ins.imgW;
+  const cardH = (ins.crop[1] - ins.crop[0]) * sc;
+  const tagP = interpolate(frame, [a + 5, a + 11], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const x = (1 - inP) * 700 + outP * 760;
+  const rot = 3 * inP - 8 * (1 - inP) + outP * 6;
   return (
-    <AbsoluteFill style={{ opacity: 1 - outP }}>
-      <AbsoluteFill style={{ background: C.bg, opacity: Math.min(1, inP * 1.4) }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingTop: 110 }}>
-        <Img
-          src={staticFile(ins.src)}
-          style={{
-            width: 900,
-            borderRadius: 18,
-            boxShadow: "0 30px 80px rgba(0,0,0,0.55)",
-            transform: `translateY(${(1 - inP) * 380 - outP * 120}px) scale(${push * interpolate(inP, [0, 1], [0.92, 1])})`,
-          }}
-        />
-      </AbsoluteFill>
+    <AbsoluteFill>
+      {/* soft shade so the card reads, footage still visible */}
+      <AbsoluteFill
+        style={{
+          opacity: Math.min(inP, 1 - outP),
+          background: "linear-gradient(to top, rgba(25,25,33,0.65) 0%, rgba(25,25,33,0.25) 45%, rgba(25,25,33,0) 60%)",
+        }}
+      />
       <div
         style={{
           position: "absolute",
-          top: 150,
-          left: 90,
-          padding: "10px 22px",
-          background: C.accent,
-          color: C.bg,
-          fontFamily: FONT,
-          fontWeight: 900,
-          fontSize: 44,
-          letterSpacing: 1,
-          opacity: tagP,
-          transform: `translateX(${(1 - tagP) * -40}px)`,
+          right: 70,
+          bottom: 330,
+          width: CARD_W,
+          transform: `translateX(${x}px) rotate(${rot}deg) scale(${push})`,
+          transformOrigin: "right bottom",
         }}
       >
-        {ins.tag}
+        <div
+          style={{
+            alignSelf: "flex-start",
+            display: "inline-block",
+            marginBottom: 14,
+            padding: "8px 18px",
+            background: C.accent,
+            color: C.bg,
+            fontFamily: FONT,
+            fontWeight: 900,
+            fontSize: 38,
+            letterSpacing: 1,
+            opacity: tagP,
+          }}
+        >
+          {ins.tag}
+        </div>
+        <div
+          style={{
+            width: CARD_W,
+            height: cardH,
+            overflow: "hidden",
+            borderRadius: 14,
+            border: `6px solid ${C.text}`,
+            boxShadow: "0 24px 60px rgba(0,0,0,0.55)",
+            background: C.text,
+          }}
+        >
+          <Img src={staticFile(ins.src)} style={{ width: CARD_W, display: "block", marginTop: -ins.crop[0] * sc }} />
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -208,7 +245,7 @@ const EndCard: React.FC = () => {
       <AbsoluteFill style={{ background: C.bg }} />
       <AbsoluteFill style={{ opacity: 0.18, filter: "blur(24px)", transform: "scale(1.1)" }}>
         <Freeze frame={f(cues.footageDur) - 3}>
-          <OffthreadVideo src={staticFile("media/main_proxy.mp4")} muted style={{ width: "100%", height: "100%" }} />
+          <OffthreadVideo src={staticFile("media/main_graded.mp4")} muted style={{ width: "100%", height: "100%" }} />
         </Freeze>
       </AbsoluteFill>
       <AbsoluteFill style={{ justifyContent: "center", padding: "0 96px" }}>
@@ -227,16 +264,18 @@ export const Main: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       {frame < f(cues.footageDur) && <Footage />}
-      <BottomShade />
-      {cues.chapters.map((c, i) => (
-        <Chapter key={`c${i}`} ch={c} />
-      ))}
-      {cues.kws.map((k, i) => (
-        <KwBlock key={`k${i}`} kw={k} />
-      ))}
-      {cues.infographics.map((g, i) => (
-        <Infographic key={`g${i}`} g={g} />
-      ))}
+      <AbsoluteFill style={{ opacity: 1 - insertPresence(frame) }}>
+        <BottomShade />
+        {cues.chapters.map((c, i) => (
+          <Chapter key={`c${i}`} ch={c} />
+        ))}
+        {cues.kws.map((k, i) => (
+          <KwBlock key={`k${i}`} kw={k} />
+        ))}
+        {cues.infographics.map((g, i) => (
+          <Infographic key={`g${i}`} g={g} />
+        ))}
+      </AbsoluteFill>
       {cues.inserts.map((ins, i) => (
         <Insert key={`i${i}`} ins={ins} />
       ))}
