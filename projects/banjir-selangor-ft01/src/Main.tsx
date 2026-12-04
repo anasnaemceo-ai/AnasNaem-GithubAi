@@ -57,7 +57,7 @@ const RevealLine: React.FC<{ line: Line; align?: "left" | "center"; weight?: num
     : 1;
   const size = SIZES[line.size] ?? 66;
   return (
-    <div style={{ overflow: "hidden", paddingBottom: size * 0.08 }}>
+    <div style={{ clipPath: "inset(-40% -30% 0 -30%)", paddingBottom: size * 0.08 }}>
       <div
         style={{
           transform: `translateY(${y}%) scale(${hit})`,
