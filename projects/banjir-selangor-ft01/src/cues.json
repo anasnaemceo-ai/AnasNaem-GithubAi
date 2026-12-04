@@ -1,0 +1,117 @@
+{
+  "fps": 30,
+  "footageDur": 206.8,
+  "totalDur": 214.8,
+  "inserts": [
+    { "t0": 0.0, "t1": 5.2, "src": "media/IMG_5422.jpg", "tag": "KECOH SEKARANG" },
+    { "t0": 20.0, "t1": 25.4, "src": "media/IMG_5423.jpg", "tag": "APA ITU NADMA?" },
+    { "t0": 62.8, "t1": 70.95, "src": "media/IMG_5424.jpg", "tag": "2011" }
+  ],
+  "chapters": [
+    { "t0": 12.5, "t1": 19.9, "num": "01", "label": "FUNGSI & BIDANG KUASA",
+      "subs": [ { "t": 16.4, "text": "NADMA" }, { "t": 17.4, "text": "PBT" }, { "t": 18.4, "text": "KERAJAAN NEGERI" } ] },
+    { "t0": 47.3, "t1": 49.9, "num": "02", "label": "PERANCANGAN JANGKA PANJANG", "subs": [] },
+    { "t0": 97.8, "t1": 102.0, "num": "03", "label": "SISTEM AMARAN AWAL", "subs": [] }
+  ],
+  "kws": [
+    { "t0": 8.5, "t1": 12.4, "lines": [
+      { "t": 8.6, "text": "SEBELUM SURUH LETAK JAWATAN,", "size": "m" },
+      { "t": 11.3, "text": "FAHAM DULU *4 PERKARA*", "size": "l", "hit": true } ] },
+    { "t0": 25.4, "t1": 30.5, "lines": [
+      { "t": 25.4, "text": "MITIGASI", "size": "s" },
+      { "t": 26.14, "text": "KESIAPSIAGAAN", "size": "s" },
+      { "t": 27.42, "text": "OPERASI MENYELAMAT", "size": "s" },
+      { "t": 28.72, "text": "BANTUAN", "size": "s" },
+      { "t": 29.44, "text": "*PEMULIHAN*", "size": "s" } ], "header": "NADMA SELARAS:" },
+    { "t0": 30.64, "t1": 34.8, "lines": [
+      { "t": 31.1, "text": "ZAHID = *PENGERUSI*", "size": "l", "hit": true },
+      { "t": 32.5, "text": "JAWATANKUASA PENGURUSAN BENCANA PUSAT", "size": "s" } ] },
+    { "t0": 34.96, "t1": 39.7, "lines": [
+      { "t": 35.1, "text": "KELULUSAN PEMBANGUNAN", "size": "m" },
+      { "t": 36.7, "text": "SELENGGARA LONGKANG", "size": "m" },
+      { "t": 39.1, "text": "= *PBT*", "size": "xl", "hit": true } ] },
+    { "t0": 39.8, "t1": 43.7, "lines": [
+      { "t": 39.8, "text": "URUSAN TANAH", "size": "m" },
+      { "t": 42.85, "text": "= *KERAJAAN NEGERI*", "size": "l", "hit": true } ] },
+    { "t0": 51.9, "t1": 55.0, "lines": [
+      { "t": 52.0, "text": "TADBIR SELANGOR SEJAK 2008", "size": "s" },
+      { "t": 53.55, "text": "*18 TAHUN*", "size": "xl", "hit": true } ] },
+    { "t0": 57.8, "t1": 62.7, "lines": [
+      { "t": 57.9, "text": "PROJEK *CANAL CITY*", "size": "l" },
+      { "t": 61.0, "text": "TERUSAN 18 KM", "size": "m" } ] },
+    { "t0": 71.2, "t1": 80.4, "lines": [
+      { "t": 74.5, "text": "BATALKAN PROJEK,", "size": "m" },
+      { "t": 78.5, "text": "PLAN ALTERNATIF", "size": "m" },
+      { "t": 79.6, "text": "YANG *LEBIH BAIK?*", "size": "l", "hit": true } ] },
+    { "t0": 81.6, "t1": 88.5, "lines": [
+      { "t": 81.7, "text": "18 TAHUN KEMUDIAN,", "size": "m" },
+      { "t": 84.36, "text": "*APA HASILNYA?*", "size": "xl", "hit": true } ] },
+    { "t0": 88.6, "t1": 91.45, "lines": [
+      { "t": 88.6, "text": "APA *ALTERNATIFNYA?*", "size": "l", "hit": true } ] },
+    { "t0": 92.8, "t1": 97.7, "lines": [
+      { "t": 92.9, "text": "KOLAM TAKUNGAN?", "size": "m" },
+      { "t": 94.45, "text": "SISTEM SALIRAN?", "size": "m" },
+      { "t": 96.95, "text": "*DAH CEK KE BELUM?*", "size": "l", "hit": true } ] },
+    { "t0": 103.1, "t1": 106.95, "lines": [
+      { "t": 103.15, "text": "KONTRAK", "size": "m" },
+      { "t": 103.55, "text": "*235 JUTA*", "size": "xl", "hit": true } ] },
+    { "t0": 107.9, "t1": 114.6, "lines": [
+      { "t": 107.95, "text": "DIUJI 29 NOVEMBER", "size": "m" },
+      { "t": 111.95, "text": "BILA BANJIR BERLAKU…", "size": "m" },
+      { "t": 113.35, "text": "*GAGAL BERFUNGSI*", "size": "l", "hit": true } ] },
+    { "t0": 116.4, "t1": 120.9, "lines": [
+      { "t": 116.5, "text": "PEMBANGUN SISTEM", "size": "m" },
+      { "t": 118.45, "text": "PERLU *BERTANGGUNGJAWAB*", "size": "l", "hit": true } ] },
+    { "t0": 121.0, "t1": 127.8, "lines": [
+      { "t": 121.0, "text": "KENAPA AMARAN *TAK BERBUNYI?*", "size": "m" },
+      { "t": 122.5, "text": "KENAPA AGENSI *BELUM DISELARAS?*", "size": "m" },
+      { "t": 126.6, "text": "PROJEK *RATUS-RATUS JUTA*", "size": "m" } ] },
+    { "t0": 137.4, "t1": 139.6, "lines": [
+      { "t": 137.4, "text": "*COME ON LAH.*", "size": "l", "hit": true } ] },
+    { "t0": 143.9, "t1": 148.2, "lines": [
+      { "t": 143.95, "text": "NYATAKAN *SECARA KHUSUS*", "size": "m" },
+      { "t": 146.9, "text": "APA YANG *GAGAL?*", "size": "l", "hit": true } ] },
+    { "t0": 149.4, "t1": 160.35, "header": "NADMA DILAPORKAN TELAH:", "lines": [
+      { "t": 150.45, "text": "SELARAS OPERASI PERSEKUTUAN & NEGERI", "size": "s" },
+      { "t": 153.65, "text": "SALUR KEPERLUAN ASAS DI PPS", "size": "s" },
+      { "t": 158.9, "text": "PEMANTAUAN CUACA BERSAMA JPS", "size": "s" } ] },
+    { "t0": 161.3, "t1": 171.6, "lines": [
+      { "t": 163.55, "text": "KENA *ADIL*", "size": "xl", "hit": true },
+      { "t": 165.4, "text": "NEGERI: SALIRAN & MITIGASI?", "size": "m" } ] },
+    { "t0": 172.4, "t1": 177.2, "lines": [
+      { "t": 172.45, "text": "PERSEKUTUAN:", "size": "m" },
+      { "t": 174.5, "text": "STATUS *TEBATAN BANJIR?*", "size": "m" } ] },
+    { "t0": 179.3, "t1": 183.2, "lines": [
+      { "t": 179.35, "text": "UKURAN *YANG SAMA*", "size": "l", "hit": true },
+      { "t": 181.3, "text": "UNTUK SEMUA PIHAK", "size": "m" } ] },
+    { "t0": 183.25, "t1": 188.3, "header": "RAKYAT NAK TAHU 3 BENDA:", "lines": [
+      { "t": 184.1, "text": "APA YANG *DAH PLAN?*", "size": "m", "hit": true },
+      { "t": 185.14, "text": "APA YANG *DAH BUAT?*", "size": "m", "hit": true },
+      { "t": 186.46, "text": "APA *HASILNYA?*", "size": "m", "hit": true } ] },
+    { "t0": 190.7, "t1": 196.3, "lines": [
+      { "t": 190.75, "text": "IKUT BIDANG KUASA MASING-MASING", "size": "s" },
+      { "t": 194.15, "text": "JANGAN ASYIK *TUDING JARI*", "size": "l", "hit": true } ] },
+    { "t0": 200.4, "t1": 206.8, "lines": [
+      { "t": 200.8, "text": "SERAHKAN *MANDAT*", "size": "xl", "hit": true },
+      { "t": 201.9, "text": "SEMULA KEPADA RAKYAT", "size": "m" } ] }
+  ],
+  "punches": [
+    { "t": 0, "s": 1.0 }, { "t": 5.28, "s": 1.1 }, { "t": 8.5, "s": 1.0 },
+    { "t": 25.4, "s": 1.0 }, { "t": 30.64, "s": 1.12 }, { "t": 34.96, "s": 1.0 },
+    { "t": 43.74, "s": 1.1 }, { "t": 47.32, "s": 1.0 }, { "t": 53.55, "s": 1.14 }, { "t": 55.08, "s": 1.0 },
+    { "t": 71.16, "s": 1.08 }, { "t": 80.5, "s": 1.0 }, { "t": 84.36, "s": 1.16 }, { "t": 87.0, "s": 1.0 },
+    { "t": 91.62, "s": 1.1 }, { "t": 97.8, "s": 1.0 }, { "t": 102.14, "s": 1.1 }, { "t": 107.02, "s": 1.0 },
+    { "t": 113.35, "s": 1.18 }, { "t": 114.7, "s": 1.0 }, { "t": 121.0, "s": 1.1 }, { "t": 127.88, "s": 1.2 },
+    { "t": 132.5, "s": 1.05 }, { "t": 140.0, "s": 1.0 }, { "t": 148.3, "s": 1.1 }, { "t": 160.4, "s": 1.0 },
+    { "t": 163.55, "s": 1.14 }, { "t": 164.18, "s": 1.0 }, { "t": 171.72, "s": 1.1 }, { "t": 177.38, "s": 1.0 },
+    { "t": 184.1, "s": 1.12 }, { "t": 188.32, "s": 1.0 }, { "t": 194.15, "s": 1.14 }, { "t": 196.42, "s": 1.0 },
+    { "t": 200.45, "s": 1.18 }
+  ],
+  "endCard": {
+    "t0": 206.8, "t1": 214.8,
+    "lines": [
+      { "t": 207.1, "text": "Rakyat memberikan *mandat* untuk permasalahan mereka diselesaikan,", "size": "m" },
+      { "t": 209.6, "text": "bukan untuk menyaksikan pihak yang diberikan amanah saling *menuding jari* setiap kali berlakunya bencana.", "size": "s" }
+    ]
+  }
+}
