@@ -156,9 +156,10 @@ const Clipping: React.FC<{ ins: (typeof cues.inserts)[number]; idx: number }> = 
   const frame = useCurrentFrame();
   const p = usePaperIn(ins.t0);
   if (frame < f(ins.t0) || frame > f(ins.t1)) return null;
-  const o = ins as { w?: number; top?: number };
+  const o = ins as { w?: number; top?: number; cropX?: number[] };
   const CW = o.w ?? CLIP_W;
-  const sc = CW / ins.imgW;
+  const cx = o.cropX ?? [0, ins.imgW];
+  const sc = CW / (cx[1] - cx[0]);
   const h = (ins.crop[1] - ins.crop[0]) * sc;
   return (
     <div
@@ -173,16 +174,16 @@ const Clipping: React.FC<{ ins: (typeof cues.inserts)[number]; idx: number }> = 
     >
       <div style={{ filter: "drop-shadow(0 14px 16px rgba(40,30,10,0.35))" }}>
         <div style={{ width: CW, height: h, overflow: "hidden", clipPath: tornClip(idx * 17 + 9, 9, 30, "all"), background: "#fff" }}>
-          <Img src={staticFile(ins.src)} style={{ width: CW, display: "block", marginTop: -ins.crop[0] * sc }} />
+          <Img src={staticFile(ins.src)} style={{ width: ins.imgW * sc, maxWidth: "none", display: "block", marginTop: -ins.crop[0] * sc, marginLeft: -cx[0] * sc }} />
         </div>
       </div>
       <Tape style={{ left: -58, top: -26 }} w={100} rot={-40} />
       <Tape style={{ right: -58, top: -26 }} w={100} rot={38} />
-      <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 12 }}>
+      {ins.label && <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 12 }}>
         <div style={{ background: C.sheet, clipPath: tornClip(idx * 23 + 4, 4, 12, "all"), padding: "6px 16px 4px", transform: "rotate(-1.5deg)", whiteSpace: "nowrap" }}>
           <MarkerNote t={ins.t0 + 0.5} text={`↑ ${ins.label}`} size={30} rot={0} color={C.ink} style={{ whiteSpace: "nowrap" }} />
         </div>
-      </div>
+      </div>}
     </div>
   );
 };
