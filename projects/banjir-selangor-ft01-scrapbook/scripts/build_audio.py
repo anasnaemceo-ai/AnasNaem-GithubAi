@@ -271,7 +271,8 @@ for ln in cues["endCard"]["lines"]:
 # ---------------- mix ----------------
 st = lambda m: np.stack([m, m], axis=1)
 dfull = np.zeros((N, 2)); dfull[: min(N, len(dia))] = dia[:N]
-mix = dfull + st(music_out) + st(sfx)
+NO_MUSIC = os.environ.get("NO_MUSIC") == "1"  # plain: dialogue + SFX only
+mix = dfull + (0 if NO_MUSIC else st(music_out)) + st(sfx)
 os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
 write_wav(os.path.join(ROOT, "out", "music.wav"), st(music_out))
 write_wav(os.path.join(ROOT, "out", "sfx.wav"), st(sfx))
