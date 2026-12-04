@@ -1,6 +1,6 @@
 """Scrapbook-documentary soundtrack + paper SFX, synced to src/cues.json.
 
-Felt-piano + warm bass + soft percussion (original, procedural). Ducked under dialogue.
+Suspense bed: D pedal drone, pulsing ostinato, clock tock, sub booms, high tension (original, procedural). Ducked under dialogue.
 Usage: python scripts/build_audio.py   (numpy + scipy)
 """
 import json, os, wave
@@ -52,101 +52,118 @@ def env(n, a, d):
     return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
 
 
-# ---------------- instruments ----------------
-def piano(m, vel=1.0, dur=2.2):
-    n = int(dur * SR); t = np.arange(n) / SR
-    fr = note(m)
-    x = np.zeros(n)
-    for k, (amp, dec) in enumerate([(1, 1.0), (0.45, 0.6), (0.22, 0.35), (0.1, 0.22), (0.05, 0.15)], start=1):
-        x += amp * np.sin(2 * np.pi * fr * k * (1 + 0.0004 * k * k) * t) * np.exp(-t / dec)
-    hammer = filt(rng.standard_normal(n), "bandpass", [800, 3000]) * env(n, 0.0005, 0.006) * 0.15
-    x = (x + hammer) * np.minimum(1, t / 0.006)
-    return filt(x, "lowpass", 2600) * vel * 0.5
-
-
-def bass(m, dur, vel=1.0):
-    n = int(dur * SR); t = np.arange(n) / SR
-    x = np.tanh(1.3 * (np.sin(2 * np.pi * note(m) * t) + 0.25 * np.sin(4 * np.pi * note(m) * t)))
-    a = np.minimum(1, t / 0.03) * np.minimum(1, (dur - t) / 0.08)
-    return filt(x, "lowpass", 320) * a * vel * 0.55
-
-
-def pad(ms, dur, vel=1.0):
+# ---------------- instruments (suspense / serious) ----------------
+def drone(ms, dur, vel=1.0, bright=600):
     n = int(dur * SR); t = np.arange(n) / SR
     x = np.zeros(n)
     for m in ms:
-        for det in (-0.06, 0.07):
-            ph = rng.uniform(0, 6)
-            x += np.sin(2 * np.pi * note(m + det) * t + ph) + 0.3 * np.sin(4 * np.pi * note(m + det) * t + ph)
-    x = filt(x, "lowpass", 1500)
-    a = np.minimum(1, t / 0.6) * np.minimum(1, (dur - t) / 0.6)
-    return x / (2 * len(ms)) * a * vel
+        for det in (-0.07, 0.0, 0.08):
+            fr = note(m + det); ph = rng.uniform(0, 6)
+            for k in range(1, 7):
+                x += np.sin(2 * np.pi * fr * k * t + ph * k) / k
+    lfo = 0.55 + 0.45 * np.sin(2 * np.pi * 0.07 * t + rng.uniform(0, 6))
+    x = filt(x, "lowpass", bright) * lfo
+    a = np.minimum(1, t / 1.5) * np.minimum(1, (dur - t) / 1.5)
+    return x / (3 * len(ms)) * a * vel
 
 
-def soft_kick(vel=1.0):
-    n = int(0.3 * SR); t = np.arange(n) / SR
-    f = 48 + 55 * np.exp(-t / 0.025)
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.003, 0.11) * vel
+def pluck(m, vel=1.0):
+    n = int(0.32 * SR); t = np.arange(n) / SR
+    fr = note(m)
+    x = sum(np.sin(2 * np.pi * fr * k * t) * np.exp(-t * (14 + 9 * k)) / k for k in range(1, 6))
+    x += filt(rng.standard_normal(n), "bandpass", [fr * 2, min(fr * 8, 9000)]) * env(n, 0.0005, 0.01) * 0.2
+    return filt(x, "lowpass", 1800) * vel * 0.8
 
 
-def shaker(vel=1.0):
-    n = int(0.09 * SR); t = np.arange(n) / SR
-    e = np.minimum(1, t / 0.03) * np.exp(-np.maximum(0, t - 0.03) / 0.02)
-    return filt(rng.standard_normal(n), "bandpass", [4500, 9500]) * e * vel * 0.5
+def tock(vel=1.0):
+    n = int(0.08 * SR); t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * 620 * t) * env(n, 0.0005, 0.018) + 0.4 * np.sin(2 * np.pi * 1490 * t) * env(n, 0.0005, 0.008)
+    return x * vel * 0.5
 
 
-def rim(vel=1.0):
-    n = int(0.06 * SR); t = np.arange(n) / SR
-    x = np.sin(2 * np.pi * 1150 * t) * env(n, 0.0004, 0.012) + 0.5 * np.sin(2 * np.pi * 2600 * t) * env(n, 0.0004, 0.006)
-    x += filt(rng.standard_normal(n), "highpass", 3000) * env(n, 0.0003, 0.004) * 0.4
-    return x * vel * 0.6
+def boom(vel=1.0, dur=2.2):
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = 38 + 30 * np.exp(-t / 0.08)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.004, 0.7)
+    x += filt(rng.standard_normal(n), "lowpass", 400) * env(n, 0.002, 0.25) * 0.25
+    return x * vel
+
+
+def tension(ms, dur, vel=1.0):
+    n = int(dur * SR); t = np.arange(n) / SR
+    x = np.zeros(n)
+    for m in ms:
+        vib = 1 + 0.003 * np.sin(2 * np.pi * 5.2 * t + rng.uniform(0, 6))
+        ph = 2 * np.pi * np.cumsum(note(m) * vib) / SR
+        x += np.sin(ph) + 0.3 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)
+    x = filt(x, "lowpass", 3500)
+    a = np.minimum(1, t / (dur * 0.6)) * np.minimum(1, (dur - t) / 0.8)
+    return x / len(ms) * a * vel
+
+
+def heartbeat(vel=1.0):
+    n = int(0.6 * SR)
+    out = np.zeros(n)
+    for off, v in ((0.0, 1.0), (0.22, 0.7)):
+        m = int(0.25 * SR); t = np.arange(m) / SR
+        f = 45 + 35 * np.exp(-t / 0.02)
+        k = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(m, 0.003, 0.07) * v
+        i = int(off * SR); out[i:i + m] += k[: n - i]
+    return out * vel
 
 
 # ---------------- arrangement ----------------
-BPM = 84
+BPM = 72
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-PROG = [(38, [62, 65, 69]), (34, [58, 62, 65]), (41, [60, 65, 69]), (36, [60, 64, 67])]  # Dm Bb F C
+# pedal D with moving upper harmony: Dm, Bb/D, Gm/D, A/D (tension)
+HARM = [[50, 53, 57], [50, 53, 58], [50, 55, 58], [49, 52, 57]]
+OST = [[50, 50, 50, 51, 50, 50, 53, 51], [50, 50, 50, 51, 50, 53, 51, 50],
+       [50, 50, 55, 51, 50, 50, 53, 51], [49, 49, 52, 49, 50, 51, 50, 49]]
 B1, B2, B3 = 12.5, 97.8, 177.4
 
 music = np.zeros(N)
 t = 0.0
 bi = 0
-while t < TOTAL:
-    root, ch = PROG[bi % 4]
-    sec = "hook" if t < B1 else "b" if t < B2 else "c" if t < B3 else "d" if t < FOOT else "end"
-    if sec == "end":
-        root, ch = (38, [62, 65, 69]) if (t - FOOT) < BAR else PROG[bi % 4]
-    # bass
-    place(music, bass(root, BAR * 0.98, 0.9 if sec != "hook" else 0.7), t)
-    # piano
-    if sec == "hook":
-        place(music, piano(ch[0], 0.8), t)
-        place(music, piano(ch[2], 0.6), t + 2 * BEAT)
-    elif sec == "end":
-        for k, m in enumerate(ch + [ch[0] + 12]):
-            place(music, piano(m, 0.75, 3.5), t + k * 0.09)
-    else:
-        patt = [ch[0], ch[2], ch[1] + 12, ch[2], ch[0] + 12, ch[2], ch[1] + 12, ch[2]]
-        for k, m in enumerate(patt):
-            vel = (0.7 if k % 2 == 0 else 0.45) * (1.1 if sec == "d" else 1.0)
-            place(music, piano(m, vel, 1.6), t + k * BEAT / 2 + rng.uniform(0, 0.008))
-    # percussion
-    if sec in ("b", "c", "d"):
+while t < FOOT:
+    sec = "hook" if t < B1 else "b" if t < B2 else "c" if t < B3 else "d"
+    h = HARM[bi % 4]
+    # low drone, one per bar (overlap-friendly)
+    place(music, drone([26, 33], BAR * 1.05, 0.9 if sec == "hook" else 1.0, 450 if sec in ("hook", "b") else 750), t)
+    place(music, drone(h, BAR * 1.05, 0.35 if sec == "hook" else 0.45, 900), t)
+    if sec != "hook":
+        for k, m in enumerate(OST[bi % 4]):
+            v = (0.75 if k % 2 == 0 else 0.5) * (1.15 if sec == "d" else 1.0) * (0.85 if sec == "b" else 1.0)
+            place(music, pluck(m, v), t + k * BEAT / 2)
+            if sec == "d":
+                place(music, pluck(m + 12, v * 0.35), t + k * BEAT / 2)
         for b in range(4):
-            tb = t + b * BEAT
-            if b in (0, 2) or sec == "d":
-                place(music, soft_kick(0.8 if sec != "b" else 0.6), tb)
-            for e in range(2):
-                place(music, shaker(0.5 if e else 0.3), tb + e * BEAT / 2)
-            if sec in ("c", "d") and b in (1, 3):
-                place(music, rim(0.55), tb)
-    if sec in ("d", "end"):
-        place(music, pad(ch, BAR, 0.35), t)
+            place(music, tock(0.5 if b == 0 else 0.32), t + b * BEAT)
+    else:
+        for b in range(4):
+            place(music, tock(0.25), t + b * BEAT)
+    if sec != "hook" and bi % 4 == 0:
+        place(music, boom(0.6), t)
+    if sec in ("c", "d") and bi % 2 == 0:
+        place(music, tension([81, 82] if bi % 4 == 0 else [79, 81], BAR * 2, 0.22 if sec == "c" else 0.3), t)
+    if sec == "d":
+        place(music, heartbeat(0.8), t)
+        place(music, heartbeat(0.6), t + 2 * BEAT)
     t += BAR
     bi += 1
-music /= np.max(np.abs(music)) + 1e-9
-music *= db(-6)
+# end card: final boom + sustained Dm with high tension, fading
+place(music, boom(0.7, 3.0), FOOT)
+place(music, drone([26, 33, 38], TOTAL - FOOT, 1.0, 600), FOOT)
+place(music, drone([62, 65, 69], TOTAL - FOOT, 0.4, 1200), FOOT)
+place(music, tension([81, 82], TOTAL - FOOT, 0.25), FOOT)
+for k in range(int((TOTAL - FOOT) / BEAT)):
+    place(music, tock(0.3 * (1 - k / 12)), FOOT + BEAT + k * BEAT)
+# normalise by loudness (RMS) rather than peak, so booms do not make the bed too quiet
+rms_m = np.sqrt(np.mean(music[: int(FOOT * SR)] ** 2)) + 1e-9
+music *= db(-19) / rms_m
+pk_m = np.max(np.abs(music))
+if pk_m > db(-1):
+    music *= db(-1) / pk_m
 
 # ---------------- ducking ----------------
 dia = read_wav(os.path.join(ROOT, "public", "media", "dialogue.wav"))
@@ -161,7 +178,7 @@ for i, s in enumerate(speech):
 duck = -3 + g * (-10)  # -3 dB in gaps, -13 dB under speech
 gain = np.repeat(db(duck), win); gain = np.concatenate([gain, np.full(N - len(gain), gain[-1])])
 endm = np.clip((np.arange(N) / SR - FOOT) / 0.8, 0, 1)
-gain = gain * (1 - endm) + db(-1) * endm
+gain = gain * (1 - endm) + db(-4) * endm
 fade = np.clip((TOTAL - np.arange(N) / SR) / 1.5, 0, 1)
 music_out = music * gain * fade
 
